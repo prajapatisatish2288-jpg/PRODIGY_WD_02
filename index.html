@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stopwatch Web Application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="app" aria-label="Stopwatch application">
+      <header class="hero">
+        <div class="hero__left">
+          <h1 class="title">Stopwatch<br />web Application</h1>
+        </div>
+      </header>
+
+      <section class="panel" aria-label="Stopwatch">
+        <div class="display" role="timer" aria-live="polite">
+          <span class="display__main" id="time">00:00:00.000</span>
+          <span class="display__sub" id="status">Ready</span>
+        </div>
+
+        <div class="controls" aria-label="Controls">
+          <button class="btn btn--primary" id="startPauseBtn" type="button">
+            Start
+          </button>
+          <button class="btn" id="lapBtn" type="button" disabled>Lap</button>
+          <button class="btn btn--danger" id="resetBtn" type="button" disabled>
+            Reset
+          </button>
+        </div>
+
+        <div class="stats" aria-label="Lap statistics">
+          <div class="stats__head">
+            <h2 class="stats__title">Stats</h2>
+            <button class="link" id="exportCsvBtn" type="button" disabled>
+              Export CSV
+            </button>
+          </div>
+
+          <div class="stats__grid" role="group" aria-label="Statistics values">
+            <div class="stat">
+              <div class="stat__label">Best lap</div>
+              <div class="stat__value" id="bestLap">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Worst lap</div>
+              <div class="stat__value" id="worstLap">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Average lap</div>
+              <div class="stat__value" id="avgLap">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="laps" aria-label="Lap times">
+          <div class="laps__head">
+            <h2 class="laps__title">Laps</h2>
+            <button class="link" id="clearLapsBtn" type="button" disabled>
+              Clear
+            </button>
+          </div>
+          <ol class="laps__list" id="lapsList"></ol>
+          <p class="laps__empty" id="lapsEmpty">No laps yet.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Built with HTML, CSS & JavaScript</span>
+        <span class="sep">|</span>
+        <span>Keyboard: Space (start/pause), L (lap), R (reset)</span>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
